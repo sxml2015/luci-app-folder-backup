@@ -1,0 +1,7 @@
+config backup 'main'
+	option enabled '0'
+	option hour '3'
+	option minute '0'
+	option src '/mnt/sda1/同步文件/Obsidian'
+	option dst '/mnt/sda1/PC/backup/Obsidian'
+	option keep_days '30'

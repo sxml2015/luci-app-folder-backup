@@ -1,0 +1,19 @@
+#!/bin/sh /etc/rc.common
+# folder-backup init script - 开机时按 UCI 同步一次定时任务
+# 本插件没有常驻进程, 备份靠 cron 触发, 所以 start/stop 只做 cron 同步
+
+START=99
+STOP=10
+
+start() {
+	/usr/bin/folder-backup-cron.sh
+}
+
+stop() {
+	# 停服务时不删 cron, 免得重启后定时丢了; 只在 LuCI 里关掉启用开关才会删
+	:
+}
+
+reload() {
+	/usr/bin/folder-backup-cron.sh
+}

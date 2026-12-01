@@ -1,0 +1,5 @@
+#!/bin/sh
+# 首次安装时执行一次: 同步定时任务, 设好权限
+/usr/bin/folder-backup-cron.sh
+chmod +x /usr/bin/folder-backup.sh /usr/bin/folder-backup-cron.sh
+exit 0
