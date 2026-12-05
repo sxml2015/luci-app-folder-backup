@@ -1,5 +1,14 @@
 #!/bin/sh
-# 首次安装时执行一次: 同步定时任务, 设好权限
-/usr/bin/folder-backup-cron.sh
-chmod +x /usr/bin/folder-backup.sh /usr/bin/folder-backup-cron.sh
+# 首次安装/首次启动时执行一次
+# 顺序必须是: 先确保可执行 -> 再启用开机自启 -> 最后同步定时任务
+# （早期版本把 chmod 写在调用之后, 首次启动必然报 Permission denied）
+
+chmod 0755 /etc/init.d/folder-backup \
+           /usr/bin/folder-backup.sh \
+           /usr/bin/folder-backup-cron.sh 2>/dev/null
+
+[ -x /etc/init.d/folder-backup ] && /etc/init.d/folder-backup enable
+
+[ -x /usr/bin/folder-backup-cron.sh ] && /usr/bin/folder-backup-cron.sh
+
 exit 0
